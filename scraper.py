@@ -1,4 +1,5 @@
 # Importamos a biblioteca requests para fazer requisições na web
+import csv
 import requests
 from bs4 import BeautifulSoup
 
@@ -17,12 +18,18 @@ if resposta.status_code == 200:
     livros = soup.find_all("article", class_="product_pod")
     print(f"Total de livros encontrados: {len(livros)}\n")
 
-    # Percorre cada livro da lista, um por um
-    for livro in livros:
-        titulo = livro.find("h3").find("a")["title"]
-        preco = livro.find("p", class_="price_color").text
-        estoque = livro.find("p", class_="instock availability").text.strip()
-        print(f"Livro: {titulo} | Preço: {preco} | Estoque: {estoque}")
+    with open("livros.csv", mode="w", newline="", encoding="utf-8-sig") as arquivo:
+        escritor = csv.writer(arquivo)
+        # Escreve a primeira linha (cabeçalho das colunas)
+        escritor.writerow(["Título", "Preço", "Estoque"])
+         
+        # Percorre cada livro da lista, um por um
+        for livro in livros:
+            titulo = livro.find("h3").find("a")["title"]
+            preco = livro.find("p", class_="price_color").text
+            estoque = livro.find("p", class_="instock availability").text.strip()
+            escritor.writerow([titulo, preco, estoque])
+    print("Dados salvos com sucesso em livros.csv!")    
 else:
     print(f"Falha na conexão. Código de status: {resposta.status_code}")
 
