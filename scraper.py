@@ -10,13 +10,21 @@ resposta = requests.get(url)
 
 
 if resposta.status_code == 200:
+    resposta.encoding = "utf-8"
     soup = BeautifulSoup(resposta.text, "html.parser")
 
-    titulo_vitrine = soup.find("h1").text
-    print(f"Vitrine: {titulo_vitrine}")
+    # Busca TODOS os blocos <article class="product_pod"> e guarda em uma lista
+    livros = soup.find_all("article", class_="product_pod")
+    print(f"Total de livros encontrados: {len(livros)}\n")
 
-    primeiro_livro = soup.find("article", class_="product_pod")
-    titulo_livro = primeiro_livro.find("h3").find("a")["title"]
-    print(f"Primeiro livro: {titulo_livro}")
-    preco_livro = primeiro_livro.find("p", class_="price_color").text
-    print(f"Preço: {preco_livro}")
+    # Percorre cada livro da lista, um por um
+    for livro in livros:
+        titulo = livro.find("h3").find("a")["title"]
+        preco = livro.find("p", class_="price_color").text
+        estoque = livro.find("p", class_="instock availability").text.strip()
+        print(f"Livro: {titulo} | Preço: {preco} | Estoque: {estoque}")
+else:
+    print(f"Falha na conexão. Código de status: {resposta.status_code}")
+
+
+   
