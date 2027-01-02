@@ -23,3 +23,37 @@ Scraper desenvolvido em Python para coletar automaticamente dados de livros do c
    ```bash
    git clone https://github.com/WashingtonXT/Web-Scraper.git
    cd Web-Scraper
+
+2. Crie e ative o ambiente virtual:
+   - **Windows (PowerShell):**
+     ```powershell
+     python -m venv venv
+     .\venv\Scripts\Activate.ps1
+     ```
+   - **Linux / macOS:**
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
+
+3. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Execute o scraper:
+   ```bash
+   python scraper.py
+   ```
+
+Ao final da execução, o arquivo `livros.csv` será gerado na raiz do projeto.
+
+## Estrutura do projeto
+
+```text
+Web-Scraper/
+├── scraper.py        # Script principal de coleta e paginação
+├── livros.csv        # Dados coletados pelo scraper
+├── requirements.txt  # Dependências do projeto
+└── README.md         # Documentação
+```
