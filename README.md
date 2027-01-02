@@ -1,4 +1,4 @@
-# Meu Web Scraper
+# Web Scraper
 
 Scraper desenvolvido em Python para coletar automaticamente dados de livros do catálogo [Books to Scrape](https://books.toscrape.com/), percorrendo todas as páginas e exportando os resultados para um arquivo CSV.
 
@@ -21,5 +21,5 @@ Scraper desenvolvido em Python para coletar automaticamente dados de livros do c
 
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/WashingtonXT/meu-web-scraper.git](https://github.com/WashingtonXT/meu-web-scraper.git)
-   cd meu-web-scraper
+   git clone [https://github.com/WashingtonXT/web-scraper.git](https://github.com/WashingtonXT/web-scraper.git)
+   cd web-scraper
