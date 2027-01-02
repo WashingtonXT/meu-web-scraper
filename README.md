@@ -21,5 +21,5 @@ Scraper desenvolvido em Python para coletar automaticamente dados de livros do c
 
 1. Clone o repositório:
    ```bash
-   git clone [https://github.com/WashingtonXT/web-scraper.git](https://github.com/WashingtonXT/web-scraper.git)
-   cd web-scraper
+   git clone https://github.com/WashingtonXT/meu-web-scraper.git
+cd meu-web-scraper
